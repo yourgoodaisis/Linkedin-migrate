@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Switch from ChatGPT to Claude — Free Migration Guide | AISSC</title>
+  <meta name="description" content="A step-by-step guide to migrating your memory, conversations, projects, and custom GPTs from ChatGPT to Claude. 5 methods. Free.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #2bb5b2;
+      --teal-dark: #1e918f;
+      --coral: #f28a7b;
+      --coral-dark: #e0725f;
+      --navy: #1e2a3a;
+      --slate: #2d3e50;
+      --ivory: #faf9f7;
+      --warm-white: #ffffff;
+      --text-primary: #1e2a3a;
+      --text-secondary: #4a5568;
+      --text-light: #718096;
+      --marble-light: rgba(43, 181, 178, 0.04);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-primary);
+      background: var(--warm-white);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---- MARBLE TEXTURE OVERLAY ---- */
+    .marble-bg {
+      position: relative;
+    }
+    .marble-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(43,181,178,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(242,138,123,0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(43,181,178,0.03) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ---- NAV BAR ---- */
+    .nav {
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(43,181,178,0.12);
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--teal-dark);
+      letter-spacing: 0.03em;
+    }
+    .nav-brand span {
+      color: var(--coral);
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      padding: 4.5rem 2rem 3rem;
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      background: linear-gradient(135deg, rgba(43,181,178,0.1), rgba(242,138,123,0.1));
+      border: 1px solid rgba(43,181,178,0.2);
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--teal-dark);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    .hero h2 {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    /* ---- TEAL ACCENT LINE ---- */
+    .accent-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--coral));
+      border-radius: 2px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* ---- BODY COPY SECTION ---- */
+    .body-section {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 2rem 3rem;
+      position: relative;
+      z-index: 1;
+    }
+    .body-section p {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      line-height: 1.8;
+    }
+    .body-section p:first-child {
+      font-size: 1.05rem;
+    }
+    .body-section .quote-block {
+      font-style: italic;
+      color: var(--slate);
+      border-left: 3px solid var(--coral);
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      font-size: 1.05rem;
+    }
+    .body-section .highlight {
+      color: var(--teal-dark);
+      font-weight: 600;
+    }
+    .body-section .bold-line {
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    /* ---- CTA BUTTON ---- */
+    .cta-btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(43,181,178,0.3);
+      letter-spacing: 0.02em;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(43,181,178,0.4);
+    }
+    .cta-center {
+      text-align: center;
+      margin: 2rem 0 3.5rem;
+    }
+
+    /* ---- FORM SECTION ---- */
+    .form-section {
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .form-wrapper {
+      background: var(--ivory);
+      border: 1px solid rgba(43,181,178,0.15);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    }
+    .form-wrapper-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .form-wrapper-sub {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+    .form-wrapper iframe {
+      width: 100%;
+      min-height: 350px;
+      border: none;
+      border-radius: 6px;
+    }
+
+    /* ---- DIVIDER ---- */
+    .section-divider {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .section-divider hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(43,181,178,0.25), var(--coral), rgba(43,181,178,0.25), transparent);
+    }
+
+    /* ---- WHAT'S INSIDE ---- */
+    .inside-section {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem 3rem;
+      position: relative;
+      z-index: 1;
+    }
+    .inside-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .method-card {
+      background: var(--ivory);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 0.85rem;
+      border-left: 3px solid var(--teal);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .method-card:hover {
+      transform: translateX(4px);
+      box-shadow: 0 2px 12px rgba(43,181,178,0.1);
+    }
+    .method-card:nth-child(even) {
+      border-left-color: var(--coral);
+    }
+    .method-name {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.98rem;
+      margin-bottom: 0.3rem;
+    }
+    .method-name span {
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+    .method-card:nth-child(even) .method-name span {
+      color: var(--coral-dark);
+    }
+    .method-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .method-time {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    .plus-note {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-top: 1.5rem;
+      font-style: italic;
+    }
+
+    /* ---- ABOUT ---- */
+    .about-section {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .about-card {
+      background: linear-gradient(135deg, rgba(43,181,178,0.04), rgba(242,138,123,0.03));
+      border: 1px solid rgba(43,181,178,0.1);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    .about-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    .about-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+    .about-card p:last-child { margin-bottom: 0; }
+
+    /* ---- FAQ ---- */
+    .faq-section {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 2rem 2rem 3rem;
+      position: relative;
+      z-index: 1;
+    }
+    .faq-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+    .faq-item {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(43,181,178,0.1);
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .faq-q {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.98rem;
+      margin-bottom: 0.5rem;
+    }
+    .faq-a {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ---- FINAL CTA ---- */
+    .final-cta {
+      text-align: center;
+      padding: 3rem 2rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+    .final-cta h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+    .final-cta p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ---- FOOTER ---- */
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(43,181,178,0.1);
+      font-size: 0.82rem;
+      color: var(--text-light);
+    }
+    .footer a {
+      color: var(--teal-dark);
+      text-decoration: none;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 600px) {
+      .hero { padding: 3rem 1.25rem 2rem; }
+      .hero h1 { font-size: 1.75rem; }
+      .body-section, .inside-section, .about-section, .faq-section { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .form-wrapper { padding: 1.5rem 1rem; }
+      .method-card { padding: 1rem 1.25rem; }
+      .about-card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body class="marble-bg">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-brand">AI Systems <span>&</span> Strategy Collective</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">Free Migration Guide</div>
+    <h1>Switch from ChatGPT to Claude Without Starting Over</h1>
+    <h2>A step-by-step guide to migrating your memory, conversations, projects, and custom GPTs. 5 methods. Free.</h2>
+    <a href="#get-guide" class="cta-btn">Get the Free Guide</a>
+  </section>
+
+  <div class="accent-line"></div>
+
+  <!-- BODY COPY -->
+  <section class="body-section">
+    <p>If you've been thinking about moving from ChatGPT to Claude, the biggest concern I hear is always the same:</p>
+    <p class="quote-block">"But ChatGPT knows everything about my business. I can't start over."</p>
+    <p class="bold-line">You don't have to.</p>
+    <p>I put together a free migration guide that walks you through <span class="highlight">5 proven methods</span> to transfer your data from ChatGPT to Claude — from a quick 2-minute memory import to a full reorganization of years of conversation history.</p>
+    <p>Each method includes step-by-step instructions, practical tips, and clear guidance on what transfers and what doesn't. There's also a decision table to help you choose which methods make sense based on how you've been using ChatGPT.</p>
+    <p>A few things worth knowing: as of March 2026, Claude made its Memory feature free for all users. That means <span class="highlight">two of the five methods in this guide work fully without a paid account</span>. Most tutorials online were published before this change and still say you need a paid plan — this guide reflects the current landscape.</p>
+    <p>Whether you're a casual user, a professional with years of conversation history, or someone who's built custom GPTs and organized projects, there's a path in here for you.</p>
+    <p class="bold-line">The guide is free. Drop your email and it's yours.</p>
+  </section>
+
+  <!-- FORM -->
+  <section class="form-section" id="get-guide">
+    <div class="form-wrapper">
+      <div class="form-wrapper-title">Get Your Free Guide</div>
+      <div class="form-wrapper-sub">Instant access — no spam, just the guide.</div>
+      <iframe
+        src="https://api.aisscollective.com/widget/form/2qRuJw2FSVQlmRzAce8t"
+        id="inline-2qRuJw2FSVQlmRzAce8t"
+        data-layout="{'id':'INLINE'}"
+        data-trigger-type="alwaysShow"
+        data-trigger-value=""
+        data-activation-type="alwaysActivated"
+        data-activation-value=""
+        data-deactivation-type="neverDeactivate"
+        data-deactivation-value=""
+        data-form-name="linked in migrate"
+        data-height="467"
+        data-layout-iframe-id="inline-2qRuJw2FSVQlmRzAce8t"
+        data-form-id="2qRuJw2FSVQlmRzAce8t"
+        title="linked in migrate"
+      ></iframe>
+    </div>
+  </section>
+  <script src="https://api.aisscollective.com/js/form_embed.js"></script>
+
+  <!-- DIVIDER -->
+  <div class="section-divider"><hr></div>
+
+  <!-- WHAT'S INSIDE -->
+  <section class="inside-section">
+    <h3>What's Inside</h3>
+    <p style="text-align:center;color:var(--text-secondary);font-size:0.95rem;margin-bottom:1.75rem;">5 migration methods, from quick to comprehensive:</p>
+
+    <div class="method-card">
+      <div class="method-name"><span>Method 1:</span> Quick Memory Import</div>
+      <div class="method-time">2–5 minutes</div>
+      <div class="method-desc">Transfer your preferences and identity using Anthropic's built-in tool.</div>
+    </div>
+
+    <div class="method-card">
+      <div class="method-name"><span>Method 2:</span> The Biography Prompt</div>
+      <div class="method-time">5–10 minutes</div>
+      <div class="method-desc">Have ChatGPT generate a comprehensive professional summary. Import it into Claude's memory.</div>
+    </div>
+
+    <div class="method-card">
+      <div class="method-name"><span>Method 3:</span> Markdown Chat Export</div>
+      <div class="method-time">1–2 minutes per conversation</div>
+      <div class="method-desc">Save your highest-value conversations as portable files and upload them to Claude Projects.</div>
+    </div>
+
+    <div class="method-card">
+      <div class="method-name"><span>Method 4:</span> Custom GPT & Project Migration</div>
+      <div class="method-time">5–15 minutes each</div>
+      <div class="method-desc">Move your GPTs to Claude Skills or Projects with instructions and knowledge files intact.</div>
+    </div>
+
+    <div class="method-card">
+      <div class="method-name"><span>Method 5:</span> Full Data Export</div>
+      <div class="method-time">30–60 minutes</div>
+      <div class="method-desc">Export your entire ChatGPT history and let Claude organize and prioritize it.</div>
+    </div>
+
+    <p class="plus-note">Plus: A cost breakdown showing what's free vs. what works best with a paid account, and a decision table to match your situation to the right methods.</p>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="section-divider"><hr></div>
+
+  <!-- CTA -->
+  <div class="cta-center" style="padding-top:2.5rem;">
+    <a href="#get-guide" class="cta-btn">Get the Free Guide</a>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="section-divider"><hr></div>
+
+  <!-- ABOUT -->
+  <section class="about-section">
+    <div class="about-card">
+      <h3>About</h3>
+      <p>I'm Nicole, founder of AI Systems & Strategy Collective. I help small business owners set up AI systems that actually work — from automation workflows to custom AI agents. I went through this migration myself and built this guide so you don't have to figure it out alone.</p>
+      <p>If you want to go beyond the guide and have someone set up your Claude workspace, AI tools, and automation systems for you, that's what I do. Start with the guide and we can talk next steps from there.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <h3>Common Questions</h3>
+
+    <div class="faq-item">
+      <div class="faq-q">Do I need a paid Claude account?</div>
+      <div class="faq-a">Not for everything. Methods 1 and 2 work fully on the free plan. Methods 3–5 work best with Claude Pro ($20/month) for access to Projects and Co-work, but each method includes a free workaround.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How long does the full migration take?</div>
+      <div class="faq-a">It depends on how deep you want to go. Most professionals can get 90% of their critical data migrated in under 30 minutes using Methods 1, 2, and 3.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Will I lose anything by switching?</div>
+      <div class="faq-a">Not if you follow the guide. The whole point is to bring everything that matters with you. I also recommend keeping your ChatGPT data export as a backup regardless of whether you continue using the platform.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">What if I want hands-on help?</div>
+      <div class="faq-a">The guide gives you everything you need to do it yourself. If you'd rather have someone handle the setup and go deeper into building AI systems for your business, you can start with an AI Pathway assessment to see where the biggest opportunities are.</div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="section-divider"><hr></div>
+  <section class="final-cta">
+    <h3>Ready to Make the Switch?</h3>
+    <p>Five methods. Step-by-step instructions. Completely free.</p>
+    <a href="#get-guide" class="cta-btn">Get the Free Guide</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    &copy; 2026 <a href="https://aisscollective.com">AI Systems & Strategy Collective</a>. All rights reserved.
+  </footer>
+
+</body>
+</html>
